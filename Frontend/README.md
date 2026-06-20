@@ -5,7 +5,7 @@ India's online printing service — a modern landing page inspired by [PrintOnWe
 ## Features
 
 - Responsive landing page with hero, services, pricing calculator UI, testimonials, and more
-- Built with React, TypeScript, Vite, and Tailwind CSS
+- Built with React (JSX), JavaScript, Vite, and Tailwind CSS
 - Mobile-friendly navigation
 
 ## Getting Started
@@ -30,8 +30,8 @@ npm run preview
 src/
   components/   # Page sections (Header, Hero, Services, etc.)
   data/         # Content and copy
-  App.tsx       # Main layout
-  main.tsx      # Entry point
+  App.jsx       # Main layout
+  main.jsx      # Entry point
 ```
 
 ## Next Steps

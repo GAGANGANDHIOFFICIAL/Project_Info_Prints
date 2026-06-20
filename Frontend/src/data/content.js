@@ -1,54 +1,48 @@
+import VistingCard from '../assets/landing/Services/VC.jpg'
+import BP from '../assets/landing/Services/bookPrinitng.jpeg'
+import Brochere from '../assets/landing/Services/brocherandFlyer.jpg'
+import Doc from '../assets/landing/Services/documentPrinting.jpg'
+import Poster from '../assets/landing/Services/postersBanners.jpg'
+import stick from '../assets/landing/Services/Sticker.jpg'
+
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Track', href: '#track' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/services' },
+  { label: 'Pricing', to: '/pricing' },
+  { label: 'Track', to: '/track' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export const highlights = [
   {
-    tag: 'PAN-INDIA',
-    title: 'Free Delivery',
+    title: 'Pan India Delivery',
     description: 'Free shipping across India on orders above Rs. 500.',
-    icon: '🚚',
+    icon: 'truck',
   },
   {
-    tag: 'PREMIUM PRESS',
     title: 'Crisp Outputs',
     description: 'HP Indigo digital presses with calibrated colour profiles.',
-    icon: '🖨️',
+    icon: 'printer',
   },
   {
-    tag: 'BEST PRICES',
-    title: 'Save 60%',
+    title: 'Best Prices',
     description: 'Up to 60% cheaper than walk-in print shops.',
-    icon: '💰',
+    icon: 'savings',
   },
   {
-    tag: '24-HR TURNAROUND',
-    title: 'Express Ready',
-    description: 'Most orders ship out within 24–48 hours of placement.',
-    icon: '⚡',
+    title: '50+ Paper Types',
+    description: 'Bond, Gloss, Matte & more',
+    icon: 'express',
   },
 ]
 
-export const services = [
-  { name: 'Document Printing', icon: '📄', description: 'A4, A3, colour & B/W' },
-  { name: 'Book Printing', icon: '📚', description: 'Perfect & spiral binding' },
-  { name: 'Visiting Cards', icon: '💳', description: 'Matte, gloss & spot UV' },
-  { name: 'Posters & Banners', icon: '🖼️', description: 'Large format prints' },
-  { name: 'Brochures & Flyers', icon: '📋', description: 'Tri-fold & bi-fold' },
-  { name: 'Sticker Printing', icon: '🏷️', description: 'Die-cut & roll labels' },
-  { name: 'Letterheads', icon: '✉️', description: 'Corporate stationery' },
-  { name: 'Envelopes', icon: '📨', description: 'Custom sizes & windows' },
-  { name: 'Certificates', icon: '🎓', description: 'Premium stock options' },
-  { name: 'Calendars', icon: '📅', description: 'Desk & wall formats' },
-  { name: 'Photo Prints', icon: '📷', description: 'Glossy & matte finish' },
-  { name: 'Canvas Prints', icon: '🎨', description: 'Gallery-wrapped frames' },
-  { name: 'T-Shirt Printing', icon: '👕', description: 'DTG & screen print' },
-  { name: 'Packaging', icon: '📦', description: 'Boxes & custom sleeves' },
-  { name: 'Corporate Kits', icon: '🏢', description: 'Bulk branded materials' },
+export const LandingServices = [
+  { name: 'Visiting Cards', badge: 'Most Popular', description:'Matte, gloss, textured and spot UV business cards.', image:VistingCard },
+  { name: 'Book Printing', badge: 'Best Seller', description: 'Perfect binding, spiral binding and hardcover books.', image:BP},
+  { name: 'Sticker Printing', badge: 'Custom Cut', description: 'Matte, gloss & spot UV' ,image:stick},
+  { name: 'Posters & Banners', badge: 'Large Format', description: 'Large format prints',image: Poster},
+  { name: 'Brochures & Flyers', badge: 'Premium', description: 'Tri-fold & bi-fold',image:Brochere },
+  { name: 'Document Printing', badge: 'Most Popular', description: 'Die-cut & roll labels',image: Doc},
 ]
 
 export const promises = [

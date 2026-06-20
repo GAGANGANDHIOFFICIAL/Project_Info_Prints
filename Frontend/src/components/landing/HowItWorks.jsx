@@ -1,4 +1,4 @@
-import { steps } from '../data/content'
+import { steps } from '../../data/content'
 
 export default function HowItWorks() {
   return (

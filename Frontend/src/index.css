@@ -12,11 +12,13 @@
   --color-brand-600: #0069c6;
   --color-brand-700: #0154a1;
   --color-brand-800: #064785;
-  --color-brand-900: #0b3c6e;
+  --color-brand-900: #0a2540;
+
   --color-accent-400: #fb923c;
   --color-accent-500: #f97316;
   --color-accent-600: #ea580c;
 }
+
 
 html {
   scroll-behavior: smooth;
