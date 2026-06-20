@@ -1,112 +1,205 @@
-import { useRef, useState } from 'react'
-import { Upload } from 'lucide-react'
+import { useRef, useState } from "react"
+import { Upload } from "lucide-react"
 
 export default function UploadSection() {
-  const [file, setFile] = useState(null)
-  const [uploading, setUploading] = useState(false)
 
-  const fileInputRef = useRef(null)
+const [file, setFile] = useState(null)
+const [uploading, setUploading] = useState(false)
+const [message, setMessage] = useState("")
 
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files[0]
-    if (selectedFile) {
-      setFile(selectedFile)
-    }
-  }
+const fileInputRef = useRef(null)
 
-  const handleDrop = (e) => {
-    e.preventDefault()
+const handleFileChange = (e) => {
+const selectedFile = e.target.files[0]
 
-    const droppedFile = e.dataTransfer.files[0]
-    if (droppedFile) {
-      setFile(droppedFile)
-    }
-  }
+if (selectedFile) {
+setFile(selectedFile)
+}
+}
 
-  const handleDragOver = (e) => {
-    e.preventDefault()
-  }
+const handleDrop = (e) => {
+e.preventDefault()
 
-  const uploadFile = async () => {
-    if (!file) return
+const droppedFile = e.dataTransfer.files[0]
 
-    try {
-      setUploading(true)
+if (droppedFile) {
+setFile(droppedFile)
+}
+}
 
-      const formData = new FormData()
-      formData.append('file', file)
+const handleDragOver = (e) => {
+e.preventDefault()
+}
 
-      const response = await fetch('http://localhost:5000/upload', {
-        method: 'POST',
-        body: formData,
-      })
+const uploadFile = async () => {
 
-      const data = await response.json()
+if (!file) {
+alert("Select PDF first")
+return
+}
 
-      console.log('Upload Success:', data)
-      alert('File uploaded successfully!')
-    } catch (error) {
-      console.error('Upload Error:', error)
-      alert('Upload failed')
-    } finally {
-      setUploading(false)
-    }
-  }
+try {
 
-  return (
-    <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h3 className="mb-6 flex items-center gap-2 text-2xl font-bold">
-        <Upload className="h-6 w-6 text-brand-700" />
-        Upload File
-      </h3>
+setUploading(true)
+setMessage("Uploading...")
 
-      <input
-        ref={fileInputRef}
-        type="file"
-        className="hidden"
-        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
-        onChange={handleFileChange}
-      />
+const formData = new FormData()
 
-      <div
-        onDrop={handleDrop}
-        onDragOver={handleDragOver}
-        onClick={() => fileInputRef.current?.click()}
-        className="flex h-48 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 transition hover:border-orange-400 hover:bg-orange-50"
-      >
-        <Upload className="mb-4 h-10 w-10 text-gray-400" />
+formData.append(
+"pdf",
+file
+)
 
-        {file ? (
-          <>
-            <p className="font-semibold text-green-600">
-              {file.name}
-            </p>
+formData.append(
+"userId",
+"123"
+)
 
-            <p className="mt-1 text-sm text-gray-500">
-              {(file.size / 1024 / 1024).toFixed(2)} MB
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="font-semibold">
-              Drag & drop your file here, or{' '}
-              <span className="text-orange-500">browse</span>
-            </p>
+formData.append(
+"username",
+"gagan"
+)
 
-            <p className="mt-1 text-sm text-gray-500">
-              PDF, DOC, DOCX, PNG, JPG — Max 100 MB
-            </p>
-          </>
-        )}
-      </div>
+const response =
+await fetch(
+"http://13.207.2.19:5000/api/pdf/upload",
+{
+method: "POST",
+body: formData
+}
+)
 
-      <button
-        onClick={uploadFile}
-        disabled={!file || uploading}
-        className="mt-4 w-full rounded-xl bg-orange-500 py-3 font-semibold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {uploading ? 'Uploading...' : 'Upload File'}
-      </button>
-    </div>
-  )
+const data =
+await response.json()
+
+console.log(data)
+
+if (data.success) {
+
+setMessage(
+`✅ Uploaded Successfully`
+)
+
+}
+else {
+
+setMessage(
+"❌ Upload Failed"
+)
+
+}
+
+}
+catch (err) {
+
+console.log(err)
+
+setMessage(
+"❌ Server Error"
+)
+
+}
+
+finally {
+
+setUploading(false)
+
+}
+
+}
+
+return (
+
+<div
+className="min-h-screen flex items-center justify-center bg-black text-white"
+>
+
+<div
+className="w-[600px] bg-zinc-900 p-10 rounded-xl"
+>
+
+<h1 className="text-4xl font-bold mb-8">
+Upload PDF
+</h1>
+
+<div
+onDrop={handleDrop}
+onDragOver={handleDragOver}
+onClick={() => fileInputRef.current.click()}
+className="border-2 border-dashed border-gray-500 rounded-xl p-16 text-center cursor-pointer"
+>
+
+<Upload
+size={50}
+className="mx-auto mb-4"
+/>
+
+<p>
+Drag PDF here
+</p>
+
+<p>
+OR
+</p>
+
+<p>
+Click to Browse
+</p>
+
+</div>
+
+<input
+type="file"
+accept=".pdf"
+hidden
+ref={fileInputRef}
+onChange={handleFileChange}
+/>
+
+{file && (
+
+<div className="mt-6">
+
+Selected:
+<b>
+{" "}
+{file.name}
+</b>
+
+</div>
+
+)}
+
+<button
+onClick={uploadFile}
+disabled={uploading}
+className="mt-6 bg-blue-600 px-8 py-3 rounded-lg"
+>
+
+{
+uploading
+?
+"Uploading..."
+:
+"Upload PDF"
+}
+
+</button>
+
+{
+message
+&&
+(
+<p className="mt-5">
+{message}
+</p>
+)
+}
+
+</div>
+
+</div>
+
+)
+
 }
