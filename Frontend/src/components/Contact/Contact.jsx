@@ -39,7 +39,7 @@ export default function Contact() {
                 <InfoItem
                 icon={<Phone size={18} />}
                   title="Phone"
-                  value="+91 98765 43210"
+                  value="+91 00123 43210"
                 />
 
                 <InfoItem
@@ -81,7 +81,7 @@ export default function Contact() {
 
                   <input
                     type="text"
-                    placeholder="Arjun Sharma"
+                    placeholder="Anushka Sharma"
                     className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
                   />
                 </div>
@@ -93,7 +93,7 @@ export default function Contact() {
 
                   <input
                     type="tel"
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 26171 12223"
                     className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"
                   />
                 </div>
