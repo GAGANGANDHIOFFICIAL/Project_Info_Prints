@@ -11,157 +11,101 @@ loadFiles();
 }, []);
 
 const loadFiles = async () => {
-
 try {
 
-const res =
-await axios.get(
+const res = await axios.get(
 "http://13.207.2.19:5000/api/pdf/dashboard/123"
 );
 
-console.log("API DATA:", res.data);
+console.log(res.data);
 
-setFiles(
-res.data.files || []
-);
+setFiles(res?.data?.files || []);
 
-}
+} catch (err) {
 
-catch (err) {
+console.log(err);
 
-console.log(
-"Dashboard Error:",
-err
-);
-
-}
-
-finally {
+} finally {
 
 setLoading(false);
 
 }
-
 };
 
 if (loading) {
-
-return (
-
-<div style={{ padding: "40px" }}>
-Loading Dashboard...
-</div>
-
-);
-
+return <h2>Loading...</h2>;
 }
 
 return (
 
 <div
 style={{
-padding: "40px",
-background: "#f5f5f5",
-minHeight: "100vh"
+padding:"40px",
+background:"#f5f5f5",
+minHeight:"100vh"
 }}
 >
 
-<h1>📂 My Dashboard</h1>
+<h1>📂 Dashboard</h1>
 
-<h3>
-Total Uploads: {files.length}
-</h3>
+<h3>Total Uploads: {files.length}</h3>
 
 <div
 style={{
-display: "grid",
+display:"grid",
 gridTemplateColumns:
 "repeat(auto-fill,minmax(320px,1fr))",
-gap: "20px"
+gap:"20px"
 }}
 >
 
-{files.map((file) => {
-
-const pdfUrl =
-file.fileUrl ||
-file.s3Url ||
-file.url;
-
-return (
+{files.map((file)=>(
 
 <div
 key={file._id}
 style={{
-background: "white",
-padding: "20px",
-borderRadius: "10px",
-boxShadow:
-"0 2px 8px rgba(0,0,0,.1)"
+background:"white",
+padding:"20px",
+borderRadius:"10px"
 }}
 >
 
-<h3>
-📄 {file.fileName}
-</h3>
+<h3>📄 {file.fileName}</h3>
 
-<p>
-👤 {file.username}
-</p>
+<p>👤 {file.username}</p>
 
 <p>
 📅 {
 file.uploadedAt
-? new Date(
-file.uploadedAt
-).toLocaleString()
-: "No Date"
+? new Date(file.uploadedAt).toLocaleString()
+: "-"
 }
 </p>
 
 <button
-
+style={{
+padding:"10px",
+background:"#0d6efd",
+color:"white",
+border:"none",
+cursor:"pointer"
+}}
 onClick={() => {
 
-if (!pdfUrl) {
+if (!file.fileUrl) {
 
-alert(
-"S3 URL Missing"
-);
+alert("PDF URL Missing");
 
 return;
 
 }
 
 window.open(
-pdfUrl,
+file.fileUrl,
 "_blank"
 );
 
 }}
-
-style={{
-
-padding:
-"10px 18px",
-
-background:
-"#0d6efd",
-
-color:
-"white",
-
-border:
-"none",
-
-borderRadius:
-"8px",
-
-cursor:
-"pointer"
-
-}}
-
 >
 
 🔍 Open PDF
@@ -170,9 +114,7 @@ cursor:
 
 </div>
 
-);
-
-})}
+))}
 
 </div>
 
