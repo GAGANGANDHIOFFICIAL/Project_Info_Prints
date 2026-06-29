@@ -78,6 +78,10 @@ console.log(
 req.file.buffer?.length
 );
 
+
+console.log("Before S3 Upload");
+
+
 await s3.send(
 
 new PutObjectCommand({
@@ -100,6 +104,13 @@ ContentDisposition:
 })
 
 );
+
+
+
+console.log("After S3 Upload");
+
+console.log("Before Mongo Save");
+
 
 const fileUrl =
 

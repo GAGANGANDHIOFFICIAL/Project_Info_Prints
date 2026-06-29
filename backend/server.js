@@ -8,7 +8,7 @@ const app = express();
 
 // CORS PEHLE
 app.use(cors({
- origin: "http://13.207.2.19:5173",
+ origin: "http://13.207.2.19:3000",
  methods: ["GET","POST"],
  credentials: true
 }));
